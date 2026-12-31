@@ -1,0 +1,29 @@
+# command: python3 scripts/suite_b2_routing_and_renormalization.py
+# python: 3.9.6
+# exit: 0  status: PASS  wall: 8.4s  (limit 30s)
+
+=== Running Independent Verification Suite (Suite B2) ===
+[Test 1] Lemma 2: Finite-trace block decomposition & triangle inequality...
+  PASS: All finite-trace block inequalities verified exhaustively across divisible & non-divisible cases.
+[Test 2] Lemmas 3 & 6: Exact path-reversal identity, dyadic bounds, and kappa = pi^2/8...
+  PASS: Reversal identities exact to 1e-12; dyadic bounds exact; p_400(0,0)/(2/(pi^2*200^2))=0.99751 -> kappa=pi^2/8.
+[Test 3] Lemma 7: Equilibrium mass monotonicity & subadditivity via exact linear system...
+  PASS: Equilibrium mass monotonicity (iota_* e_V)(I) <= cap(R_I) verified to 1e-9.
+[Test 4] Lemma 10: Exhaustive 3-wide perimeter routing, recurrence, & inverse-square sum...
+    N= 8: max(straight_steps - N) = +1, max(turn_steps - 2N) = -2, max_internal_turns = 2
+    N=10: max(straight_steps - N) = +1, max(turn_steps - 2N) = -2, max_internal_turns = 2
+    N=12: max(straight_steps - N) = +1, max(turn_steps - 2N) = -2, max_internal_turns = 2
+    N=16: max(straight_steps - N) = +1, max(turn_steps - 2N) = -2, max_internal_turns = 2
+    N= 8 (2-wide outer ring only): max(straight - N) = +3, max(turn - 2N) = -2
+    N=10 (2-wide outer ring only): max(straight - N) = +3, max(turn - 2N) = -2
+    N=12 (2-wide outer ring only): max(straight - N) = +3, max(turn - 2N) = -2
+    D_1 (N=3, L_1=6, |D_1|=36): sum_{y!=0} |y|^{-2} = 4.9640
+    D_2 (N=3, L_2=72, |D_2|=3888): sum_{y!=0} |y|^{-2} = 8.5868
+  PASS: Lemma 10 routing, recurrence, and inverse-square sums verified.
+[Test 5] Lemmas 11 & 13: BBM moments, (1-p)^J bound, & non-circular parameter chain...
+  PASS: BBM moment bounds and full Lemma 13 parameter chain verified with zero circularity.
+[Test 6] Lemmas 15, 17, 18, 19 & Thm 20: Combinatorics, loop erasure, & exponential tilt...
+  PASS: Lah bound, greedy selection, 500 loop-erasure/chordless tests, MGF & binomial absorption verified.
+[Test 7] Lemma 21, Theorem 22 & Lemma 24: Decoupling, renormalization, & rotation Q...
+  PASS: Decoupling exponents, 25-level renormalization induction, and rotation Q verified.
+=== ALL 7 VERIFICATION SUITES PASSED ===

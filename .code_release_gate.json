@@ -1,0 +1,44 @@
+{
+  "gate": "code_release_gate",
+  "version": "CR-1.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-12-31T16:52:51Z",
+  "repo_dir": "C:\\Users\\owner\\goal_agy8cc0_landmarks\\companion_code\\four-dimensional-random-interlacements-code",
+  "companion_code": true,
+  "tex_sha256": null,
+  "scanned_files": 12,
+  "python_syntax_checked": 5,
+  "bundled_code_count": 5,
+  "bundled_data_count": 0,
+  "source_scripts_checked": 0,
+  "mentions_computation_in_tex": false,
+  "bundled_scripts": [
+    {
+      "path": "scripts/suite_a1_finite_identities.py",
+      "sha256": "28162b0880bbec856b57063cb48e0946245207ab072ce7f3ec88025be9244f6e",
+      "bytes": 23864
+    },
+    {
+      "path": "scripts/suite_a2_extra_lemmas.py",
+      "sha256": "18cdc7c33d15ab20f91274093cf269fd22a13f625f7ea4030d223a4163d7ca58",
+      "bytes": 9501
+    },
+    {
+      "path": "scripts/suite_a3_adversarial.py",
+      "sha256": "cfe11e58360e8917c4cf320204d23a8b4a9869a829632dbfc5ea72f73c6f0d8c",
+      "bytes": 48372
+    },
+    {
+      "path": "scripts/suite_b1_exact_markov_and_bbm.py",
+      "sha256": "09db4df166f7fbb5f8f9cb57e98d6a0307347f3cc976ec97a6a388b9e76eb278",
+      "bytes": 25119
+    },
+    {
+      "path": "scripts/suite_b2_routing_and_renormalization.py",
+      "sha256": "d156066fca4cc524a2afc496df23a9e5e2dabd8614376055ae9574a78d55c41f",
+      "bytes": 44976
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

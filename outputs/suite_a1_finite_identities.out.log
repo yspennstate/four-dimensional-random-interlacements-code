@@ -1,0 +1,50 @@
+# command: python3 scripts/suite_a1_finite_identities.py
+# python: 3.9.6
+# exit: 0  status: PASS  wall: 14.1s  (limit 30s)
+
+
+=== 1. Lemma 2 (lem:metric): deterministic block bounds & line 137 ===
+Counterexample to literal line 137 (N=3, m=2, straight walk): F(N)=2, d_N(S_0,S_N)=3, A=-1 < 0
+Checked 870384 (walk, m, i, j) tuples: corrected A' >= 0 and all upper/lower bounds PASSED.
+  (Literal A = F(N) - d_N(S_0, S_N) was strictly negative in 2365 cases.)
+
+=== 2. Lemma 6 (lem:past): exact reversal identity & dyadic indices ===
+  Set singleton       (|A|=1): exact identity verified for i=0..4; a_j = [1.0, 1.0, 0.875, 0.875, 0.8496]
+  Set adjacent_pair   (|A|=2): exact identity verified for i=0..4; a_j = [2.0, 1.75, 1.5312, 1.5078, 1.4663]
+  Set enclosed_ball1  (|A|=9): exact identity verified for i=0..4; a_j = [9.0, 7.0, 5.375, 5.375, 4.9863]
+  Set disconnected    (|A|=3): exact identity verified for i=0..4; a_j = [3.0, 3.0, 2.5312, 2.5312, 2.4214]
+Dyadic index bounds in Lemma 6 PASSED for all m in 1..499.
+
+=== 3. Lemma 10 (lem:grid): exhaustive 3-thick frame routing & recurrence ===
+Tested 145376 routing cases across N=6..16:
+  Max (straight_steps - N) = 1  (paper claims <= 4 steps -> <= N+4)
+  Max (general_steps - 2N) = -2      (paper claims <= 2N perimeter steps)
+  Max internal turns       = 2
+Grid recurrence (N=1000, C=10, k=15): v_0=1.015062 <= exp(2C sum N_j^-1)=1.020201
+Inverse-square shell sum (N=10, 15 levels): 761.021484, last term=1.245e-24 (super-exponential decay)
+
+=== 4. Lemma 11 & Lemma 13: branching inequality & parameter consistency ===
+Bonferroni bound 1-(1-p)^J >= Jp - J(J-1)p^2/2 PASSED for all J<=49, p in [0,1].
+Lemma 13 parameter feasibility verified (eta=0.1, q=0.0001): c_*=0.9877, t0=407, log(C_sec)=1629.1, (1+eta)c_*-1=0.086420 > 0.
+
+=== 5. Lemma 15 (lem:runs): Lah number vs (1 + r x)^r bound ===
+Exact Lah-number run grouping sum <= (1 + r x)^r PASSED for r=1..9, x in [1e-3, 2].
+
+=== 6. Lemma 19 (lem:erase): exhaustive loop erasure & charging check ===
+Lemma 19 loop-erasure + chord-shortcutting charging PASSED on 19324 walks.
+
+=== 7. Theorem 20 (thm:base): MGF Taylor expansion & optimal tilt ===
+  n=  1000: max |n*log(MGF(4v/sqrt(n))) - 2| = 1.328e-03
+  n= 10000: max |n*log(MGF(4v/sqrt(n))) - 2| = 1.319e-04
+  n=100000: max |n*log(MGF(4v/sqrt(n))) - 2| = 1.321e-05
+Optimal speed min_(theta>0) (2 + theta^2/8)/theta = 1.00000000 (achieved at theta=4).
+
+=== 8. Lemma 21 & Theorem 22: geometric MGF, Poisson tail, and induction ===
+Geometric MGF bound (1-p)/(1-2p) <= 1+2p and negative exponent 2p - (log 2)b/2 < -0.22b PASSED.
+Theorem 22 induction verified through j=12: D0=72.958, p_12 <= 0.000e+00 -> 0.
+4D grid rounding distance <= s_j PASSED on 1,000 random points.
+
+=== 9. Lemma 24 (lem:rotation): orthogonal matrix Q checks ===
+Matrix identities Q^T Q = I, R Q R = Q^-1, and irrational angle (no period <= 10000) PASSED.
+
+ALL Suite A1 VERIFICATION CHECKS COMPLETED SUCCESSFULLY.

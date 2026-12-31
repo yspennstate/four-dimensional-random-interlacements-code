@@ -1,0 +1,113 @@
+# command: python3 scripts/suite_a3_adversarial.py
+# python: 3.9.6
+# exit: 0  status: PASS  wall: 2.6s  (limit 30s)
+
+
+========================================================================
+TEST 1: Scaling relations, kappa = pi^2/8, BBM moments & speed
+========================================================================
+  u=1e-  4: u*kappa*n_u/log(n_u) = 0.82083620 (err=1.79e-01), sqrt(u)*h/sqrt(n) = 1.00696521 (target=1.11144049, err=1.04e-01)
+  u=1e-  8: u*kappa*n_u/log(n_u) = 0.87202053 (err=1.28e-01), sqrt(u)*h/sqrt(n) = 1.03788580 (target=1.11144049, err=7.36e-02)
+  u=1e- 16: u*kappa*n_u/log(n_u) = 0.91558711 (err=8.44e-02), sqrt(u)*h/sqrt(n) = 1.06349646 (target=1.11144049, err=4.79e-02)
+  u=1e- 32: u*kappa*n_u/log(n_u) = 0.94741391 (err=5.26e-02), sqrt(u)*h/sqrt(n) = 1.08182271 (target=1.11144049, err=2.96e-02)
+  u=1e- 64: u*kappa*n_u/log(n_u) = 0.96856425 (err=3.14e-02), sqrt(u)*h/sqrt(n) = 1.09383152 (target=1.11144049, err=1.76e-02)
+  u=1e-128: u*kappa*n_u/log(n_u) = 0.98175910 (err=1.82e-02), sqrt(u)*h/sqrt(n) = 1.10125700 (target=1.11144049, err=1.02e-02)
+  4D SRW G(0,0) (quadrature M=20) = 1.239115 (literature ~1.239467)
+  G(0, 2*e1) = 0.065612, 2/(pi^2 r^2) = 0.050661, ratio = 1.2951
+  G(0, 4*e1) = 0.013418, 2/(pi^2 r^2) = 0.012665, ratio = 1.0595
+  G(0, 6*e1) = 0.005457, 2/(pi^2 r^2) = 0.005629, ratio = 0.9695
+  G(0, 8*e1) = 0.002865, 2/(pi^2 r^2) = 0.003166, ratio = 0.9047
+  BBM t=0.7: E[N]=4.1007 (exact 4.0552), E[N^2]=42.6956 (exact 41.2235)
+  [PASS] Test 1
+
+========================================================================
+TEST 2: Deterministic bounds in Lemma 2 (lem:metric)
+========================================================================
+  Verified 67550 (i, j) pairs across 175 random 4D traces.
+  [PASS] Test 2
+
+========================================================================
+TEST 3: Reversal identities (Lemmas 6, 16, 21) & dyadic inequalities
+========================================================================
+  Reversal identity sum_z P_z(H_A=k) == a_k (k=0..5): max_err = 0.00e+00
+  Reversal identity P_z(S_{H_A}=w, H_A<=T) == E_w[visits to z before H_A^+] (11060 pairs): max_err = 0.00e+00
+  Verified dyadic inequalities for m=1..5000 and grouped sum bound.
+  [PASS] Test 3
+
+========================================================================
+TEST 4: Sparse planar grids & EXHAUSTIVE routing (Lemma 10)
+========================================================================
+  Nj= 6 (  4125 configs): straight opt<=7 (Nj+1), paper<=11 (Nj+5, turns<=6); turn opt<=10 (2Nj+-2), paper<=12 (2Nj+0, turns<=5)
+  Nj= 8 (  7029 configs): straight opt<=9 (Nj+1), paper<=13 (Nj+5, turns<=6); turn opt<=14 (2Nj+-2), paper<=16 (2Nj+0, turns<=5)
+  Nj=10 (  9933 configs): straight opt<=11 (Nj+1), paper<=15 (Nj+5, turns<=6); turn opt<=18 (2Nj+-2), paper<=20 (2Nj+0, turns<=5)
+  Nj=14 ( 15741 configs): straight opt<=19 (Nj+5), paper<=19 (Nj+5, turns<=6); turn opt<=28 (2Nj+0), paper<=28 (2Nj+0, turns<=5)
+  Grid D_1 (N=4): L_1=8, |D_1|=60, max sum |z-y|^-2 = 10.2314
+  Grid D_2 (N=4): L_2=128, |D_2|=9360, max sum |z-y|^-2 = 22.2710
+  Recurrence eta=0.2: N=110, v_0(k=50)=1.141605 <= 1+eta=1.200000
+  Recurrence eta=0.05: N=410, v_0(k=50)=1.036959 <= 1+eta=1.050000
+  Recurrence eta=0.01: N=2010, v_0(k=50)=1.007478 <= 1+eta=1.010000
+  Annulus upper bound sum (N=100, j=0..29) = 2705.8062 (convergent, last term=2.87e-146)
+  [PASS] Test 4
+
+========================================================================
+TEST 5: BBM finite-time estimate & Bonferroni bound (Lemma 11)
+========================================================================
+  c_*=0.8: t0=18, E[J]>=2.795>2, p=3.587e-32
+  c_*=0.9: t0=39, E[J]>=2.183>2, p=1.186e-68
+  c_*=0.95: t0=86, E[J]>=2.367>2, p=2.671e-150
+  c_*=0.99: t0=513, E[J]>=2.003>2, log(p)=-2052.41 (exact 2p-Cp^2/2 == p)
+  [PASS] Test 5
+
+========================================================================
+TEST 6: Non-circular parameter hierarchy (Lemma 13) & BFS induction (Thm 14)
+========================================================================
+  Parameter hierarchy verified (eta=0.1, c*=0.9877, M=4.32e+11, H=6).
+  BFS level <= open path length verified on 200 random percolation instances.
+  [PASS] Test 6
+
+========================================================================
+TEST 7: Run-grouping predecessor injection & factorial bound (Lemma 15)
+========================================================================
+  r=1:    1 ordered-group systems, predecessor map injective, exact(x=0.1)=1.0000 <= (1+0.1r)^r=1.1000
+  r=2:    3 ordered-group systems, predecessor map injective, exact(x=0.1)=1.2000 <= (1+0.1r)^r=1.4400
+  r=3:   13 ordered-group systems, predecessor map injective, exact(x=0.1)=1.6600 <= (1+0.1r)^r=2.1970
+  r=4:   73 ordered-group systems, predecessor map injective, exact(x=0.1)=2.5840 <= (1+0.1r)^r=3.8416
+  r=5:  501 ordered-group systems, predecessor map injective, exact(x=0.1)=4.4520 <= (1+0.1r)^r=7.5938
+  r=6: 4051 ordered-group systems, predecessor map injective, exact(x=0.1)=8.3872 <= (1+0.1r)^r=16.7772
+  [PASS] Test 7
+
+========================================================================
+TEST 8: Greedy selection, Case 2 ordering, & Lemma 19 (lem:erase) fuzzing
+========================================================================
+  Verified greedy selection (500), Case 2 ordering (300), and Lemma 19 + chordless run contiguity (5000 trials, 1511 internal nondefective charges).
+  [PASS] Test 8
+
+========================================================================
+TEST 9: MGF bound, binomial sum & negative exponent (Theorem 20)
+========================================================================
+  n=    100: max (log MGF)/d - 2 = 5.607e-03
+  n=   1000: max (log MGF)/d - 2 = 5.426e-04
+  n=  10000: max (log MGF)/d - 2 = 5.048e-05
+  n=1000000: max (log MGF)/d - 2 = 5.425e-07
+  eps=0.01: alpha=0.0006, xi=0.0006, d=2.50e-09 => net R-exponent = -0.01201 < 0
+  eps=0.05: alpha=0.0031, xi=0.0031, d=6.25e-08 => net R-exponent = -0.06034 < 0
+  eps=0.10: alpha=0.0063, xi=0.0063, d=2.50e-07 => net R-exponent = -0.12137 < 0
+  eps=0.20: alpha=0.0125, xi=0.0125, d=1.00e-06 => net R-exponent = -0.24549 < 0
+  [PASS] Test 9
+
+========================================================================
+TEST 10: Rejection coupling (Lemma 21) & renormalization induction (Thm 22)
+========================================================================
+  Rejection sampling MC (200000 draws): max site err=2.9500e-04, stop err=7.9500e-04
+  Theorem 22 induction verified for j=0..19: D0=100.48, final d_20=2.0004 > 1.
+  [PASS] Test 10
+
+========================================================================
+TEST 11: Rotation matrix Q & irrational angle (Lemma 24)
+========================================================================
+  Q^k (k=1..5000) max angular gap on S^1 = 0.002273 rad (dense!)
+  [PASS] Test 11
+
+========================================================================
+ALL 11 VERIFICATION SUITES PASSED!
+========================================================================

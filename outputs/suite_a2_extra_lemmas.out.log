@@ -1,0 +1,16 @@
+# command: python3 scripts/suite_a2_extra_lemmas.py
+# python: 3.9.6
+# exit: 0  status: PASS  wall: 0.6s  (limit 30s)
+
+=== Extra 1. Lemma 18: greedy disjoint test selection & random order/orientation ===
+Greedy selection >= |offending|/4 PASSED on 500 random multi-run configurations.
+Case B ordering/reversal/nonconsecutive disjoint 2-block test selection PASSED on 300 trials.
+
+=== Extra 2. Lemma 21: exact rejection-sampling transition law check ===
+Lemma 21 exact rejection-sampling transition kernel (including zero-mass sites) PASSED on 100 trials.
+
+=== Extra 3. Lemma 5: exact inclusion-exclusion identity on finite transient chain ===
+Killed-RW exact check (N=3): E[cap(V1)+cap(V2)-cap(V1 U V2)] = 1.088059207679, 2b_N - b_2N = 1.088059207679
+Lemma 5 exact identity E[cap(V1)+cap(V2)-cap(V1 U V2)] = 2b_N - b_{2N} PASSED to 1e-12.
+
+ALL Suite A2 CHECKS COMPLETED SUCCESSFULLY.

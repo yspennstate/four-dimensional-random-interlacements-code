@@ -1,0 +1,41 @@
+# command: python3 scripts/suite_b1_exact_markov_and_bbm.py
+# python: 3.9.6
+# exit: 0  status: PASS  wall: 0.6s  (limit 30s)
+
+=== Test 1: Lemma 2 (lem:metric) finite-trace bounds & line-137 check ===
+  [CONFIRMED] Literal draft formula at manuscript line 137: On straight walk N=10, m=4, A=F(N)-d_N=-2 < 0; corrected A'=F(N)+(N-qm)-d_N=0 >= 0.
+  [PASS] Verified corrected Lemma 2 bounds on 250 random 4D walks (63996 index pairs).
+=== Test 2: Lemma 3 (lem:tail) 4D transition decay & exact avoidance sum (lem:past) ===
+  [PASS] Exact 4D SRW max_y P_0(S_j=y)*(j+1)^2 for 1<=j<=12: max = 1.1250 (asymptotic ~ 2*(2/pi)^2 = 0.8106)
+  [PASS] Lemma 7 EXACT rational avoidance sum verified for 'singleton' (0<=i<=4), a_4=0.8496
+  [PASS] Lemma 7 EXACT rational avoidance sum verified for 'pair' (0<=i<=4), a_4=1.4663
+  [PASS] Lemma 7 EXACT rational avoidance sum verified for 'L-shape' (0<=i<=4), a_4=2.0479
+  [PASS] Lemma 7 EXACT rational avoidance sum verified for 'enclosed-origin' (0<=i<=4), a_4=4.9863
+=== Test 3: Lemma 5 (lem:fresh) overlap identity int p_y(w)^2 dnu(w) = 2 b_N - b_{2N} ===
+  [PASS] Exact identity E[cap(V1)+cap(V2)-cap(V1 U V2)] = 2*b_N - b_{2N}: 1.00188158 == 1.00188158
+=== Test 4: Lemma 10 (lem:grid) sparse grid sum & exhaustive frame routing ===
+  D_1 (N=6, L_1=12, |D_1|=108): sampled max sum |z-y|^-2 = 10.0210
+  D_2 (N=6, L_2=288, |D_2|=27216): sampled max sum |z-y|^-2 = 20.6115
+  [PASS] Theoretical annulus series sum (N=10, 25 terms) = 761.0215 < infty
+  [PASS] Exhaustive routing M=8: max straight steps = 9 (<= 12), max turn/end steps = 14 (<= 16), max internal turns = 3
+  [PASS] Exhaustive routing M=10: max straight steps = 11 (<= 14), max turn/end steps = 18 (<= 20), max internal turns = 3
+  [PASS] Exhaustive routing M=12: max straight steps = 13 (<= 16), max turn/end steps = 22 (<= 24), max internal turns = 3
+  [PASS] Recurrence N=1000, C=10.0, k=20: v_0 = 1.015063 <= exp(2C sum 1/N_j) = 1.020201
+=== Test 5: Lemma 11 (lem:branch) BBM moments & survival inequality ===
+  [PASS] BBM moments at t=0.5: E[N_t]=2.718282 (exact 2.718282), E[N_t^2]=16.730605 (exact 16.730605)
+  [PASS] For c_*=0.95, t_0=100 gives E[J] >= 27.189 > 2
+=== Test 6: Lemma 15 (lem:runs) ordered-group (Lah) enumeration bound ===
+  [PASS] Verified exact Lah polynomial <= (1 + r*x)^r for all 1<=r<=12.
+=== Test 7: Lemma 19 (lem:erase) loop erasure & chordless shortcutting ===
+  [PASS] Verified Lemma 19 on 1,000 random graphs/walks (768 internal charged blocks).
+=== Test 8: Theorem 20 (thm:base) MGF bound & negative exponent ===
+  [PASS] At n=10000, d=0.01: max(log E[e^(4 v.Delta/sqrt(n))] - 2d) = 6.344e-07
+  [PASS] Base exponent at eps=0.05, alpha=0.005, xi=0.005, d=1e-06: rate = -0.035756 < 0
+=== Test 9: Lemma 21 (lem:two) exact excursion & rejection-sampling verification ===
+  [PASS] Exact reversal identity, one-shot rejection coupling (p=0.4068), and MGF tail verified to 1e-15.
+=== Test 10: Theorem 22 (thm:lower) multiscale renormalization recursion ===
+  [PASS] Multiscale renormalization verified for 12 scales (D0=111.96, final p_12 <= 0.00e+00).
+=== Test 11: Lemma 24 (lem:rotation) exact matrix checks ===
+  [PASS] Verified 5Q in M_4(Z), Q in SO(4), and (3+4i)^k not real for 1<=k<=5000.
+
+ALL 11 Suite B1 COMPUTATIONAL CHECKS PASSED!
